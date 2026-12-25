@@ -134,6 +134,7 @@ function defaults() {
       englishRead: true,   // 自动朗读英文
       speed: 1.0,          // 本地语音语速（原生/有道）
       engine: 'auto',      // 整句朗读引擎：auto 系统优先 / native 只用系统 / online 只用在线
+      accent: 'uk',        // 单词口音：uk 英音 / us 美音（见 utils/tts.js 的 accentPref）
       useAI: false,        // 是否启用云端 AI 朗读
       sfx: true            // 答题音效（答对/半对/答错各一声，见 utils/sfx.js）
     },

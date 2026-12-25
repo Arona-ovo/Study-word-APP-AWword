@@ -646,6 +646,13 @@
           </view>
           <switch :checked="voice.chineseRead" :color="brandMain" @change="e => setVoice('chineseRead', e.detail.value)" />
         </view>
+        <view class="row">
+          <view class="row-main">
+            <text class="row-title">{{ $t('单词口音') }}</text>
+            <text class="row-desc">{{ $t('点一下试听；只管单词，整句默认用系统语音，口音由系统决定') }}</text>
+          </view>
+          <accent-switch @change="previewAccent" />
+        </view>
         <view class="field">
           <text class="field-label">{{ $t('整句朗读引擎') }}</text>
           <view class="chips">
@@ -1035,7 +1042,7 @@ import * as onboarding from '../../../utils/onboarding.js'
 import * as partner from '../../../utils/partner.js'
 import * as updater from '../../../utils/updater.js'
 import * as confusion from '../../../utils/confusion.js'
-import { speakSentence as aiSpeak } from '../../../services/voice.js'
+import { speakSentence as aiSpeak, speakWord } from '../../../services/voice.js'
 import * as sfx from '../../../utils/sfx.js'
 import * as haptic from '../../../utils/haptic.js'
 import * as backup from '../../../utils/backup.js'
@@ -1064,6 +1071,7 @@ import * as perf from '../../../utils/perf.js'
 import { QUALITY, glassText, motionText, shadowText } from '../../../utils/perf.js'
 import FloatNavbar from '../../../components/float-navbar/float-navbar.vue'
 import AppDialog from '../../../components/app-dialog/app-dialog.vue'
+import AccentSwitch from '../../../components/accent-switch/accent-switch.vue'
 
 const TRY_TEXT = {
   zh: t('这个词的意思是不可避免的，中文发音应该更自然一些。'),
@@ -1096,7 +1104,7 @@ const EGG_PIECES = ['🎉', '✨', '🎊', '🥚', '⭐', '🎈', '✨', '🎉']
 }))
 
 export default {
-  components: { FloatNavbar, AppDialog },
+  components: { FloatNavbar, AppDialog, AccentSwitch },
   data() {
     return {
       // App 交流群（QQ 群号）：点一下复制，不跳外链
@@ -2370,6 +2378,10 @@ export default {
       if (key === 'sfx' && value) {
         try { sfx.play('correct') } catch (e) {}
       }
+    },
+    // 切单词口音时念一个示例词：tomato 英美读音差别很大，一听就知道切成了没有
+    previewAccent() {
+      try { speakWord('tomato') } catch (e) {}
     },
     // 试听三种音效（答对 / 半对 / 答错）
     previewSfx(kind) {

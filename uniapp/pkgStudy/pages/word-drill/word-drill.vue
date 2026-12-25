@@ -83,6 +83,8 @@
         <view class="wd-word wd-word-zh" v-else>{{ promptText }}</view>
         <!-- 音标同理：音节数会把答案漏掉一大半 -->
         <text class="wd-ph" v-if="phonetic && promptIsWord">/{{ phonetic }}/</text>
+        <!-- 英音 / 美音：切完当场念一遍。和「发音」同一条规矩，只在"给单词"的那两关有 -->
+        <view class="wd-accent" v-if="promptIsWord"><accent-switch @change="sayWord" /></view>
 
         <!-- 认得出：英文 → 选中文（识别，最浅的一档） -->
         <view class="wd-opts" v-if="curMode === 'recog'">
@@ -267,6 +269,7 @@ import * as sfx from '../../../utils/sfx.js'
 import FloatNavbar from '../../../components/float-navbar/float-navbar.vue'
 import WordSearch from '../../../components/word-search/word-search.vue'
 import ConfusionCard from '../../../components/confusion-card/confusion-card.vue'
+import AccentSwitch from '../../../components/accent-switch/accent-switch.vue'
 import * as confusion from '../../../utils/confusion.js'
 
 // 掌握度标签：三种来源的翻译都由 setupQuestion 预算好，模板里不做三元 + 占位符的组合
@@ -290,7 +293,7 @@ function savedDrillMode() {
 }
 
 export default {
-  components: { FloatNavbar, WordSearch, ConfusionCard },
+  components: { FloatNavbar, WordSearch, ConfusionCard, AccentSwitch },
   data() {
     return {
       labels: ['A', 'B', 'C', 'D'],
@@ -1281,6 +1284,8 @@ export default {
   color: #98a19b;
   color: var(--ink-3, #98a19b);
 }
+
+.wd-accent { display: flex; justify-content: center; margin-top: 16rpx; }
 
 .wd-opts { margin-top: 32rpx; }
 

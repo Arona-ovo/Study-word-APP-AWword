@@ -827,6 +827,11 @@ export default {
   '中文朗读': 'Chinese read-aloud',
   '关闭后中文内容不再自动朗读（点击仍可发音）':
     'Turns off auto read-aloud for Chinese (tap still plays it)',
+  '单词口音': 'Word accent',
+  '英音': 'UK',
+  '美音': 'US',
+  '点一下试听；只管单词，整句默认用系统语音，口音由系统决定':
+    'Tap to hear a sample. Words only; sentences use your device’s system voice by default',
   '整句朗读引擎': 'Sentence voice engine',
   '系统语音一次合成整句，中间没有网络请求，听感连贯；在线发音遇到整句取不到时会退化为逐词连读，听起来一顿一顿。':
     'The system engine synthesizes a whole sentence at once with no network request, so it sounds continuous; online playback falls back to word-by-word when a full sentence isn’t available, which sounds choppy.',

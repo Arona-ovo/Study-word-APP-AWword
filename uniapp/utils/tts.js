@@ -65,11 +65,23 @@ function detectLang(text) {
   return /[\u4e00-\u9fa5]/.test(text) ? 'zh' : 'en';
 }
 
+// 单词口音（「英音 | 美音」切换条写入，见 components/accent-switch）：
+//   uk = 英音（默认，老用户行为不变） us = 美音
+// 只决定有道词典音取哪一条；系统语音的口音不归它管（两端都是 en-US 优先）。
+function accentPref() {
+  try {
+    const v = (settings.get() && settings.get().voice) || {};
+    return v.accent === 'us' ? 'us' : 'uk';
+  } catch (e) {
+    return 'uk';
+  }
+}
+
 function ttsUrl(text, lang) {
   const q = encodeURIComponent(text);
-  return lang === 'zh'
-    ? 'https://dict.youdao.com/dictvoice?le=zh&audio=' + q
-    : 'https://dict.youdao.com/dictvoice?type=1&audio=' + q; // type=1 英音 type=2 美音
+  if (lang === 'zh') return 'https://dict.youdao.com/dictvoice?le=zh&audio=' + q;
+  const type = accentPref() === 'us' ? 2 : 1; // type=1 英音 type=2 美音
+  return 'https://dict.youdao.com/dictvoice?type=' + type + '&audio=' + q;
 }
 
 // 弯撇号统一为直撇号，避免与页面 token 清洗不一致
@@ -478,4 +490,4 @@ function resetVoice() {
   return status()
 }
 
-export { speak, speakWord, speakSentence, speakAuto, stop, isPlaying, warmup, status, setVoiceOptions, resetVoice };
+export { speak, speakWord, speakSentence, speakAuto, stop, isPlaying, warmup, status, setVoiceOptions, resetVoice, accentPref };
