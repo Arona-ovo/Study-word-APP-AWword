@@ -11,6 +11,7 @@ import { request, ServiceError } from './http.js';
 import { getAIConfig, isAIEnabled, getVoicePrefs, speechEndpoint, providerSupportsTTS } from './config.js';
 import * as localTts from '../utils/tts.js';
 import * as apiUsage from '../utils/api-usage.js';
+import * as settings from '../utils/settings.js';
 
 const audioCache = new Map(); // key -> 本地路径 / blob url
 let currentAI = null;          // 当前云端音频播放句柄（用于 stop）
@@ -192,6 +193,19 @@ export function speakAuto(text) {
 export function speakWord(word, opts) {
   applyLocalSpeed(getVoicePrefs());
   return localTts.speakWord(word, opts);
+}
+
+// 单词口音：'uk' 英音 / 'us' 美音。存在 settings.voice.accent，全 App 共用一份；
+// 改完广播一次，压在下面的页面上那条「英音 | 美音」高亮也跟着变。
+export function getAccent() {
+  try { return localTts.accentPref(); } catch (e) { return 'uk'; }
+}
+
+export function setAccent(v) {
+  const accent = v === 'us' ? 'us' : 'uk';
+  settings.set({ voice: { accent: accent } });
+  try { uni.$emit('voice:accent', accent); } catch (e) {}
+  return accent;
 }
 
 export function isPlaying() {

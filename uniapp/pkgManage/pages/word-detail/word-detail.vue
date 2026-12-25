@@ -15,6 +15,8 @@
           <view class="head-main">
             <text class="wd-word">{{ word }}</text>
             <text class="wd-ph" v-if="info.phonetic">/{{ info.phonetic }}/</text>
+            <!-- 英音 / 美音：切完当场念一遍（整句译文那种条目不是单词，不给） -->
+            <view class="wd-accent" v-if="!isSentence"><accent-switch @change="speakWord" /></view>
           </view>
           <text class="wd-fav" :class="{ on: faved }" @tap="toggleFav">{{ faved ? '★' : '☆' }}</text>
         </view>
@@ -183,6 +185,7 @@ import * as search from '../../../utils/search'
 import * as tts from '../../../services/voice'
 import FloatNavbar from '../../../components/float-navbar/float-navbar.vue'
 import AppDialog from '../../../components/app-dialog/app-dialog.vue'
+import AccentSwitch from '../../../components/accent-switch/accent-switch.vue'
 
 // 弹窗初始态：items 必须是新数组（共享引用会被 push 污染，见 openDlg）
 function emptyDlg() {
@@ -206,7 +209,7 @@ function emptyDlg() {
 }
 
 export default {
-  components: { FloatNavbar, AppDialog },
+  components: { FloatNavbar, AppDialog, AccentSwitch },
   data() {
     return {
       dlg: emptyDlg(),
@@ -710,6 +713,8 @@ export default {
   color: #98a19b;
   color: var(--ink-3, #98a19b);
 }
+
+.wd-accent { margin-top: 14rpx; }
 
 .wd-fav {
   flex-shrink: 0;
